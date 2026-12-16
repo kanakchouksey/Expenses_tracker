@@ -31,5 +31,8 @@ app.get("/budget",(req,resp)=>{
     resp.render("expenses")
 })
 
+app.get("/add-expense",(Req,resp)=>{
+    resp.render("addExpense")
+})
 
 app.listen(3200)

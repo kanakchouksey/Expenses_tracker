@@ -69,3 +69,66 @@ nav ul li a.active {
         justify-content: center;
     }
 }
+
+
+
+/* style for add expense page */
+
+
+
+.expense-container {
+    padding: 20px;
+}
+
+.expense-form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.expense-form h2 {
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2864e8;
+}
+
+.add-expense-btn {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 5px;
+    background-color: #2864e8;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.add-expense-btn:hover {
+    background-color: #1d4ed8;
+}
