@@ -9,6 +9,45 @@
 </head>
 <body>
     <%- include("navbar") %>
+    <div class="expenses-container">
+
+        <h2>Your Expenses</h2>
+
+        <div class="expenses-list">
+
+            <% expenses.forEach(expense => { %>
+
+                <div class="expense-card">
+
+                    <div class="expense-details">
+                        <h3><%= expense.category %></h3>
+                        <p><%= expense.description %></p>
+                        <p><%= expense.date %></p>
+                    </div>
+
+                    <div class="expense-amount">
+                        ₹<%= expense.amount %>
+                    </div>
+
+                    <div class="expense-actions">
+                        <a href="/edit-expense/<%= expense._id %>"
+                           class="edit-btn">Edit</a>
+
+                        <form action="/delete-expense/<%= expense._id %>"
+                              method="POST">
+                            <button type="submit" class="delete-btn">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </div>
     
 
     
