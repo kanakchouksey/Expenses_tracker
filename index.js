@@ -1,5 +1,22 @@
 import express from "express";
 import path from "path"
+import { MongoClient } from "mongodb";
+
+
+const dbname="Expenses"
+const collection="Expense"
+
+const url="mongodb://localhost:27017"
+
+const client = new MongoClient(url)
+
+const connection =async()=>{
+    await client.connect()
+    return client.db(dbname)
+}
+
+app.use(express.urlencoded({extended:false}))
+
 
 
 
