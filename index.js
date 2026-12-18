@@ -61,9 +61,9 @@ app.get("/expenses",async (req,resp)=>{
 //     resp.render("expenses")
 // })
 
-app.get("/budget",(req,resp)=>{
-    resp.render("expenses")
-})
+// app.get("/budget",(req,resp)=>{
+//     resp.render("expenses")
+// })
 
 app.get("/add-expense",(Req,resp)=>{
    
