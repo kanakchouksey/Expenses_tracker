@@ -34,8 +34,11 @@ app.use(express.static(publicPath))
 app.set("view engine","ejs")
 
 
-app.get("/",(req,resp)=>{
-    resp.render("dashboard")
+app.get("/",async (req,resp)=>{
+     const db = await connection()
+    const collection = db.collection(collectionName)
+    const data = await collection.find().toArray()
+    resp.render("dashboard",{data})
 
 
 })
@@ -80,7 +83,7 @@ app.post("/add-expense",async (req,resp)=>{
     const collection=db.collection(collectionName)
 
 
-    const result = collection.insertOne(req.body)
+    const result = await collection.insertOne(req.body)
     resp.redirect("/dashboard")
 
     
@@ -127,6 +130,25 @@ app.post("/edit-expense/:id",async (req,resp)=>{
 
      )
      resp.redirect("/expenses")
+})
+
+app.post("/delete-expense/:id",async (req,resp)=>{
+    const db =  await connection()
+
+    const collection = db.collection(collectionName)
+
+    const deletedata = await collection.deleteOne({
+        _id:new ObjectId(req.params.id)
+
+    })
+    
+
+    console.log(deletedata)
+
+
+     resp.redirect("/expenses")
+
+
 })
 
 
