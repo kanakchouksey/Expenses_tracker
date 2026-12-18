@@ -1,6 +1,7 @@
 import express from "express";
 import path from "path"
 import { MongoClient } from "mongodb";
+import { connect } from "http2";
 
 
 
@@ -42,15 +43,30 @@ app.get("/dashboard",(req,resp)=>{
     resp.render("dashboard")
 })
 
-app.get("/expenses",(req,resp)=>{
-    resp.render("expenses")
+app.post("/expenses", async (req,resp)=>{
+     const db = await connection()
+    const collection = db.collection(collectionName)
+    const data = await collection.find().toArray()
+    console.log(data)
+    resp.render("expenses",{data})
 })
+
+app.get("/expenses",async (req,resp)=>{
+     const db = await connection()
+    const collection = db.collection(collectionName)
+    const data = await collection.find().toArray()
+    resp.render("expenses",{data})
+})
+// app.post("/expenses",async (req,resp)=>{
+//     resp.render("expenses")
+// })
 
 app.get("/budget",(req,resp)=>{
     resp.render("expenses")
 })
 
 app.get("/add-expense",(Req,resp)=>{
+   
     resp.render("addExpense")
 })
 
