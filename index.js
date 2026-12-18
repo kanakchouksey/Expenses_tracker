@@ -1,7 +1,8 @@
 import express from "express";
 import path from "path"
-import { MongoClient } from "mongodb";
+import { MongoClient, ObjectId } from "mongodb";
 import { connect } from "http2";
+
 
 
 
@@ -80,6 +81,57 @@ app.post("/add-expense",async (req,resp)=>{
     resp.redirect("/dashboard")
 
     
+})
+
+app.get("/expenses/edit-expense/:id",async (req,resp)=>{
+    console.log(req.params.id)
+    const id = req.params.id 
+    const db =  await connection()
+    const collection = db.collection(collectionName)
+
+    const data = await collection.findOne({
+        _id : new ObjectId(id)
+    })
+    console.log(data)
+
+    resp.render("edit.ejs",{data})
+    
+
+})
+
+app.post("/edit-expense/:id",async (req,resp)=>{
+
+    const db = await connection()
+    const collection = db.collection(collectionName)
+    const id = req.params.id
+    
+    
+
+    // await collection.updateOne(
+    //     { _id: new ObjectId(req.params.id) },
+    //     {
+    //         $set: {
+    //             title: req.body.title,
+    //             description: req.body.description
+    //         }
+    //     }
+    // )
+
+     await collection.updateOne(
+        {_id: new ObjectId(req.params.id)},
+
+        {
+            $set:{
+                amount:req.body.amount,
+                category:req.body.category,
+                description:req.body.description,
+                date:req.body.date
+            }
+
+        }
+
+     )
+     resp.redirect("/expenses")
 })
 
 app.listen(3200)
