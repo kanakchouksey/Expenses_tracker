@@ -1,18 +1,41 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Expense Tracker Dashboard</title>
     <link rel="stylesheet" href="/styles.css">
-    
 </head>
 <body>
-<%- include("navbar") %>
 
+    <%- include("navbar") %>
 
+    <div class="dashboard-container">
 
-    
-    
+        <div class="welcome-section">
+            <h1>Welcome to Your Expense Tracker!</h1>
+            <p>Keep track of your spending and manage your expenses easily.</p>
+        </div>
+
+        <div class="expense-summary">
+            <h2>Your Total Expenses</h2>
+            <div class="expense-count">
+                <% let count=0 %>
+              <% data.forEach(expense => { count += 1 })%>
+              <%= count %>
+
+              
+            </div>
+            <p>Total number of expenses recorded</p>
+        </div>
+
+        <div class="dashboard-actions">
+            <a href="/expenses" class="dashboard-btn">View Expenses</a>
+            <a href="/add-expense" class="dashboard-btn">Add New Expense</a>
+        </div>
+
+    </div>
+
 </body>
 </html>

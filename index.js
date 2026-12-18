@@ -40,8 +40,11 @@ app.get("/",(req,resp)=>{
 
 })
 
-app.get("/dashboard",(req,resp)=>{
-    resp.render("dashboard")
+app.get("/dashboard",async (req,resp)=>{
+    const db = await connection()
+    const collection = db.collection(collectionName)
+    const data = await collection.find().toArray()
+    resp.render("dashboard",{data})
 })
 
 app.post("/expenses", async (req,resp)=>{
@@ -107,15 +110,7 @@ app.post("/edit-expense/:id",async (req,resp)=>{
     
     
 
-    // await collection.updateOne(
-    //     { _id: new ObjectId(req.params.id) },
-    //     {
-    //         $set: {
-    //             title: req.body.title,
-    //             description: req.body.description
-    //         }
-    //     }
-    // )
+    
 
      await collection.updateOne(
         {_id: new ObjectId(req.params.id)},
@@ -133,5 +128,8 @@ app.post("/edit-expense/:id",async (req,resp)=>{
      )
      resp.redirect("/expenses")
 })
+
+
+
 
 app.listen(3200)
